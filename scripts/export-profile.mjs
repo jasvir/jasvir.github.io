@@ -1,27 +1,18 @@
 import { createServer } from "node:http";
-import { readFile, writeFile, readdir, mkdir, mkdtemp, rename, rm, lstat } from "node:fs/promises";
+import { readFile, writeFile, mkdir, mkdtemp, rename, rm, lstat } from "node:fs/promises";
 import { resolve, relative, extname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { chromium } from "playwright";
 import { profileConfig } from "../profile/config.js";
 import { profileContent } from "../profile/catalogue.js";
 import { svgFor, assetName } from "../profile/output.mjs";
 import { profileReadme, profilePreview, validateSvg, validateConfig } from "../profile/package.mjs";
+import { hash, profileOwner as owner, profileSources } from "../profile/provenance.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = resolve(root, "build/profile");
-const owner = "jasvir-island-profile-v1";
-const hash = data => createHash("sha256").update(data).digest("hex");
-async function sources() {
-  const files = ["dist/content.js", "dist/catalogue.js", "dist/island-layout.js", "dist/coastlines.js", "package-lock.json", "scripts/export-profile.mjs"];
-  for (const directory of ["dist/scene", "profile"]) {
-    for (const file of await readdir(resolve(root, directory))) if (/\.(?:js|mjs|html)$/.test(file)) files.push(`${directory}/${file}`);
-  }
-  const hashes = Object.fromEntries(await Promise.all(files.sort().map(async file => [file, hash(await readFile(resolve(root, file)))])));
-  return { sourceHash: hash(JSON.stringify(hashes)), sources: hashes };
-}
+const sources = () => profileSources(root);
 
 // Only exporter-owned directories may be replaced; never a README/repository root.
 async function assertOwned() {

@@ -37,6 +37,10 @@ export const islandLayout = {
       position: [4.65, 1, 2.75], label: [4.65, 2.8, 2.75],
       accent: 0xc0ffee, rotation: -0.28,
     },
+    suva: {
+      name: "Suva", model: "sign", icon: "⌂",
+      position: [5.9, 1, 2.15], label: [5.9, 1.8, 2.15],
+    },
     writing: {
       name: "Writing house", model: "cottages", icon: "✎",
       position: [12.25, 1, -13.45], label: [12.25, 2.8, -13.45],

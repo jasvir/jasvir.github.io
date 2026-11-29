@@ -1,8 +1,7 @@
 # Build the profile package
 
-The website repo owns the exporter. The profile repo consumes generated files,
-not a copy of the Three.js scene. Nothing here publishes a site, pushes commits,
-or changes `jasvir/jasvir/README.md`.
+The website repo owns the catalogue and exporter. The profile repo consumes generated
+files from that one source. These commands work locally; publishing stays separate.
 
 ## One-command build
 
@@ -30,6 +29,37 @@ The manual **Build profile export** Actions workflow does the same work and
 uploads a downloadable artifact. It has read-only repository permissions and
 does not deploy or synchronize repositories.
 
+## Keep the local profile in sync
+
+After changing the island’s content, links, layout or artwork, run from this checkout:
+
+```sh
+npm run profile:check
+npm run profile:sync
+```
+
+`profile:check` checks the installed profile against the complete current export
+source inventory, every asset’s hash and size, and the generated README section.
+It reports a stale or damaged copy and changes no files. New rendering inputs are
+included in the same source inventory used by the exporter.
+
+`profile:sync` builds and verifies the export, runs the profile checkout’s existing
+importer, runs its tests, then checks the installed result. It refreshes only the
+generated profile package and marked README section; handwritten README text is
+preserved. It does not access the network, operate Git, publish, or change the
+public `jasvir/jasvir` repository. Review the local result before releasing it.
+
+Both commands default to the sibling profile source checkout `../jasvir`. To use
+another local copy:
+
+```sh
+npm run profile:check -- --profile-dir ../consumer
+npm run profile:sync -- --profile-dir ../consumer
+```
+
+Keep titles, descriptions and project links in `dist/content.js`; the profile
+contains generated copies. There is no second project catalogue to maintain.
+
 ## Inputs and ownership
 
 - `profile/config.js`: ordered highlight IDs, dimensions, frame counts, quality,
@@ -39,6 +69,8 @@ does not deploy or synchronize repositories.
 - `dist/island-layout.js`, `dist/coastlines.js`, `dist/scene/`: the same island,
   positions, materials, textures and camera poses used by the interactive site.
 - `profile/render.js`: shared capture host for the exporter and old prototype.
+- `profile/provenance.mjs`: the shared source inventory and hashes used by export
+  verification and the installed-profile check.
 - `profile/card.js`, `labels.js`, `journey.js`, `output.mjs`: shared presentation,
   not a second scene. The prototype re-exports these modules.
 

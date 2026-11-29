@@ -50,6 +50,12 @@ Run `npm run verify:profile` to check source freshness and output integrity.
 See [setup, output contract and limitations](docs/profile-exporter.md).
 The build does not publish or modify the profile repository.
 
+After updating the island, `npm run profile:check` checks whether the sibling
+`../jasvir` profile source copy matches. `npm run profile:sync` rebuilds, imports
+and verifies that local copy in one command. Both accept `-- --profile-dir /path/to/profile`
+for a different checkout. Project links remain in `dist/content.js`; publishing
+is a separate step. See the [sync instructions](docs/profile-exporter.md#keep-the-local-profile-in-sync).
+
 ## Profile export experiment
 
 [`examples/island-profile-spike/`](examples/island-profile-spike/) retains the

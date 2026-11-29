@@ -25,7 +25,7 @@ focus, using `hoverDescription`, then `summary`, then `lede`. Writing labels als
 show their three recent posts in a dropdown aligned with the label card's left
 edge. Hidden descriptions do not widen the resting label. Run
 `node scripts/check-label-hovers.mjs` after label changes (requires the installed
-Playwright Chromium); it checks all nine labels and saves screenshots in
+Playwright Chromium); it checks every map label and saves screenshots in
 `build/label-check/`.
 
 Edit **`dist/content.js`**. Each entry is written once; the page makes its directory
@@ -47,10 +47,13 @@ Choose an existing building using its stable `site` key:
 | Site | Building |
 | --- | --- |
 | `library` | SecretSeal’s reading room |
+| `dwim` | DWIM sign beside the reading room |
+| `bookshelf` | Miniature library on its own islet |
 | `research` | Trapdoor VM research annex |
 | `factory` | Caja’s factory |
 | `plush` | Plush at the railway station |
 | `home` | About Me cottages |
+| `suva` | Suva sign linking to Toymere’s Little Suva |
 | `writing` | Recursive Rhymes cottages |
 | `twoDozen` | Two Dozen sign beside the writing house |
 | `video` | YouTube cottages |
@@ -102,6 +105,14 @@ The scene and its contents are deliberately separate:
 Only change the layout when intentionally changing the geography or adding a new
 building. Content can use any existing site without touching scene code.
 The directory and popups load independently of the 3D library.
+
+The Suva stop’s public destination is authored once in `dist/content.js`:
+`https://jasvir.github.io/toymere/?town=suva`. Its stable portfolio bookmark is
+`https://jasvir.github.io/#project-toymere`. Keep it pointed at the published
+Toymere game, rather than a local preview. Run `node scripts/check-toymere-link.mjs`
+to check its map sign, popup, keyboard access, and narrow-screen directory.
+See [profile export and sync](profile-exporter.md) when changing shared content;
+generated profile images must be refreshed from this repository.
 
 Run `npm ci --ignore-scripts` once, then `npm test` to check the catalogue,
 shared-building behavior, saved layout, deterministic scene animation, and export

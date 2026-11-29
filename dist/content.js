@@ -1,4 +1,4 @@
-// The content catalogue. Add entries here; the island layout stays untouched.
+// The content catalogue. Add entries here; add a layout site only for a new map stop.
 // Keys are permanent URL IDs. Entries sharing a site share its building and popup.
 // See README.md for the minimal article example and optional fields.
 export const entries = {
@@ -135,6 +135,23 @@ export const entries = {
     links: [
       { label: "GitHub", url: "https://github.com/jasvir/plush" },
       { label: "Read the README", url: "https://github.com/jasvir/plush#readme" },
+    ],
+  },
+  toymere: {
+    site: "suva",
+    kind: "project",
+    mapTitle: "Suva",
+    title: "Toymere",
+    hoverDescription: "Step into a little storybook Suva.",
+    summary: "Real towns made into small, walkable storybook worlds.",
+    district: "Suva · Viti Levu",
+    icon: "⌂",
+    type: "A little town to wander in",
+    lede: "Wander around Little Suva, meet the neighbours, and follow their small stories. Toymere turns real places into gentle miniature worlds.",
+    links: [
+      { label: "Walk around Suva", url: "https://jasvir.github.io/toymere/?town=suva" },
+      { label: "Explore Toymere", url: "https://jasvir.github.io/toymere/" },
+      { label: "GitHub", url: "https://github.com/jasvir/toymere" },
     ],
   },
   homepage: {
