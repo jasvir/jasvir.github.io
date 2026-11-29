@@ -53,7 +53,7 @@ Choose an existing building using its stable `site` key:
 | `factory` | Caja’s factory |
 | `plush` | Plush at the railway station |
 | `home` | About Me cottages |
-| `suva` | Suva sign linking to Toymere’s Little Suva |
+| `suva` | Toymere sign linking to Little Menlo |
 | `writing` | Recursive Rhymes cottages |
 | `twoDozen` | Two Dozen sign beside the writing house |
 | `video` | YouTube cottages |
@@ -106,8 +106,8 @@ Only change the layout when intentionally changing the geography or adding a new
 building. Content can use any existing site without touching scene code.
 The directory and popups load independently of the 3D library.
 
-The Suva stop’s public destination is authored once in `dist/content.js`:
-`https://jasvir.github.io/toymere/?town=suva`. Its stable portfolio bookmark is
+The Toymere stop’s public destination is authored once in `dist/content.js`:
+`https://jasvir.github.io/toymere/?town=menlo-park`. Its stable portfolio bookmark is
 `https://jasvir.github.io/#project-toymere`. Keep it pointed at the published
 Toymere game, rather than a local preview. Run `node scripts/check-toymere-link.mjs`
 to check its map sign, popup, keyboard access, and narrow-screen directory.

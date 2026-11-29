@@ -25,12 +25,12 @@ const errors = [];
 const report = { screenshots: [], checks: [] };
 let browser;
 
-function assertSuvaLink(href) {
+function assertMenloLink(href) {
   const url = new URL(href);
   assert.equal(url.protocol, "https:");
   assert.equal(url.host, "jasvir.github.io");
   assert.equal(url.pathname, "/toymere/");
-  assert.equal(url.searchParams.get("town"), "suva");
+  assert.equal(url.searchParams.get("town"), "menlo-park");
 }
 
 async function configure(page) {
@@ -58,10 +58,10 @@ async function inspectDialog(page) {
   await dialog.waitFor();
   assert.equal(await dialog.evaluate(node => node instanceof HTMLDialogElement && node.matches(":modal")), true);
   assert.match(await page.locator("#dialog-title").textContent(), /Toymere/i);
-  assert.match(await dialog.textContent(), /Suva/i);
-  const link = dialog.getByRole("link", { name: "Walk around Suva", exact: true });
+  assert.match(await dialog.textContent(), /Menlo/i);
+  const link = dialog.getByRole("link", { name: "Walk around Menlo", exact: true });
   await link.waitFor({ state: "visible" });
-  assertSuvaLink(await link.getAttribute("href"));
+  assertMenloLink(await link.getAttribute("href"));
   assert.equal(await link.getAttribute("target"), "_blank");
   assert.match(await link.getAttribute("rel"), /noreferrer/);
   assert.equal(await dialog.getByRole("link", { name: "GitHub", exact: true }).getAttribute("href"), "https://github.com/jasvir/toymere");
@@ -76,7 +76,7 @@ try {
   await page.locator("#scene-loader").waitFor({ state: "hidden" });
   const sign = page.locator("#sign-toymere");
   await sign.waitFor({ state: "visible" });
-  assert.match(await sign.textContent(), /Suva/i);
+  assert.match(await sign.textContent(), /Toymere/i);
   assert.equal(await sign.getAttribute("aria-label"), "Visit Toymere");
   const signBox = await sign.boundingBox();
   const stageBox = await page.locator(".island-stage").boundingBox();
@@ -107,8 +107,8 @@ try {
   const row = mobile.locator(".board-row").filter({ has: mobile.locator('[data-project="toymere"]') });
   await row.waitFor();
   assert.equal(await row.count(), 1);
-  const direct = row.getByRole("link", { name: "Walk around Suva", exact: true });
-  assertSuvaLink(await direct.getAttribute("href"));
+  const direct = row.getByRole("link", { name: "Walk around Menlo", exact: true });
+  assertMenloLink(await direct.getAttribute("href"));
   await row.scrollIntoViewIfNeeded();
   assert.equal(await row.isVisible(), true);
   assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "320px directory has no horizontal document overflow");
@@ -117,7 +117,7 @@ try {
   await inspectDialog(mobile);
   assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "320px dialog has no horizontal document overflow");
   await screenshot(mobile, "mobile-dialog");
-  report.checks.push("320px touch directory, direct Walk around Suva URL, card and no page overflow");
+  report.checks.push("320px touch directory, direct Walk around Menlo URL, card and no page overflow");
 
   // The semantic directory and card must still work if the 3D library cannot load.
   const fallback = await browser.newPage({ viewport: { width: 320, height: 740 } });
