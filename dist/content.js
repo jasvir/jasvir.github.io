@@ -137,21 +137,21 @@ export const entries = {
       { label: "Read the README", url: "https://github.com/jasvir/plush#readme" },
     ],
   },
-  toymere: {
+  townette: {
     site: "suva",
     kind: "project",
-    mapTitle: "Toymere",
-    title: "Toymere",
+    mapTitle: "Townette",
+    title: "Townette",
     hoverDescription: "Step into a little storybook Menlo Park.",
     summary: "Real towns made into small, walkable storybook worlds.",
     district: "Real towns · Little wonders",
     icon: "⌂",
     type: "A little town to wander in",
-    lede: "Wander around Little Menlo, meet the neighbours, and follow their small stories. Toymere turns real places into gentle miniature worlds.",
+    lede: "Wander around Little Menlo, meet the neighbours, and follow their small stories. Townette turns real places into gentle miniature worlds.",
     links: [
-      { label: "Walk around Menlo", url: "https://jasvir.github.io/toymere/?town=menlo-park" },
-      { label: "Explore Toymere", url: "https://jasvir.github.io/toymere/" },
-      { label: "GitHub", url: "https://github.com/jasvir/toymere" },
+      { label: "Walk around Menlo", url: "https://townette.com/?town=menlo-park" },
+      { label: "Explore Townette", url: "https://townette.com/" },
+      { label: "GitHub", url: "https://github.com/jasvir/townette" },
     ],
   },
   homepage: {

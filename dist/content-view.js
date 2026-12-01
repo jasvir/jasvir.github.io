@@ -77,6 +77,8 @@ export function openSite(site, trigger = document.querySelector(`[data-site="${s
 }
 
 export function openProject(id, trigger = null) {
+  // Preserve bookmarks made before the project adopted its current name.
+  if (id === "toymere") id = "townette";
   const entry = catalogue.byId.get(id);
   if (!entry) return;
   // Keep the original map/directory trigger when switching entries inside the popup.

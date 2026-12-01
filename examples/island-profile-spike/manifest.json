@@ -1,5 +1,5 @@
 {
-  "sourceHash": "6b6f707706ddc3cb000fd1c8062ffc8ff413c40eddae01f881bd0d8557bcd31e",
+  "sourceHash": "af62e73031ce2fabed4dda511d3120d9266463b5408f6643f8f1ff0e272aa8d8",
   "sourceFiles": [
     "island-layout.js",
     "coastlines.js",
@@ -26,7 +26,7 @@
   ],
   "width": 600,
   "height": 520,
-  "svgBytes": 10028705,
+  "svgBytes": 10042661,
   "frames": 224,
   "views": [
     {
@@ -34,45 +34,45 @@
       "site": "overview",
       "frames": 96,
       "file": "island.svg",
-      "atlasBytes": 3451992,
-      "svgBytes": 4608058,
-      "gzipBytes": 3480426
+      "atlasBytes": 3456434,
+      "svgBytes": 4613982,
+      "gzipBytes": 3464795
     },
     {
       "id": "two-dozen",
       "site": "twoDozen",
       "frames": 32,
       "file": "island-two-dozen.svg",
-      "atlasBytes": 1000022,
-      "svgBytes": 1338141,
-      "gzipBytes": 1008055
+      "atlasBytes": 1001684,
+      "svgBytes": 1340357,
+      "gzipBytes": 1003979
     },
     {
       "id": "homepage",
       "site": "home",
       "frames": 32,
       "file": "island-homepage.svg",
-      "atlasBytes": 1013814,
-      "svgBytes": 1356945,
-      "gzipBytes": 1022689
+      "atlasBytes": 1015254,
+      "svgBytes": 1358865,
+      "gzipBytes": 1018298
     },
     {
       "id": "secretseal",
       "site": "library",
       "frames": 32,
       "file": "island-secretseal.svg",
-      "atlasBytes": 1000144,
-      "svgBytes": 1338315,
-      "gzipBytes": 1008801
+      "atlasBytes": 1001104,
+      "svgBytes": 1339595,
+      "gzipBytes": 1004021
     },
     {
       "id": "trapdoor",
       "site": "research",
       "frames": 32,
       "file": "island-trapdoor.svg",
-      "atlasBytes": 1036844,
-      "svgBytes": 1387246,
-      "gzipBytes": 1045772
+      "atlasBytes": 1038806,
+      "svgBytes": 1389862,
+      "gzipBytes": 1041952
     }
   ],
   "sceneTime": 7,

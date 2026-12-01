@@ -1,4 +1,4 @@
-// Focused browser check for the Toymere stop, using only local island assets.
+// Focused browser check for the Townette stop, using only local island assets.
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
@@ -8,7 +8,7 @@ import { chromium } from "playwright";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const dist = resolve(root, "dist");
-const output = resolve(root, "build/toymere-check");
+const output = resolve(root, "build/townette-check");
 await mkdir(output, { recursive: true });
 const server = createServer(async (request, response) => {
   try {
@@ -28,8 +28,8 @@ let browser;
 function assertMenloLink(href) {
   const url = new URL(href);
   assert.equal(url.protocol, "https:");
-  assert.equal(url.host, "jasvir.github.io");
-  assert.equal(url.pathname, "/toymere/");
+  assert.equal(url.host, "townette.com");
+  assert.equal(url.pathname, "/");
   assert.equal(url.searchParams.get("town"), "menlo-park");
 }
 
@@ -57,14 +57,14 @@ async function inspectDialog(page) {
   const dialog = page.locator("#project-dialog[open]");
   await dialog.waitFor();
   assert.equal(await dialog.evaluate(node => node instanceof HTMLDialogElement && node.matches(":modal")), true);
-  assert.match(await page.locator("#dialog-title").textContent(), /Toymere/i);
+  assert.match(await page.locator("#dialog-title").textContent(), /Townette/i);
   assert.match(await dialog.textContent(), /Menlo/i);
   const link = dialog.getByRole("link", { name: "Walk around Menlo", exact: true });
   await link.waitFor({ state: "visible" });
   assertMenloLink(await link.getAttribute("href"));
   assert.equal(await link.getAttribute("target"), "_blank");
   assert.match(await link.getAttribute("rel"), /noreferrer/);
-  assert.equal(await dialog.getByRole("link", { name: "GitHub", exact: true }).getAttribute("href"), "https://github.com/jasvir/toymere");
+  assert.equal(await dialog.getByRole("link", { name: "GitHub", exact: true }).getAttribute("href"), "https://github.com/jasvir/townette");
   return link.getAttribute("href");
 }
 
@@ -74,21 +74,21 @@ try {
   await configure(page);
   await page.goto(origin);
   await page.locator("#scene-loader").waitFor({ state: "hidden" });
-  const sign = page.locator("#sign-toymere");
+  const sign = page.locator("#sign-townette");
   await sign.waitFor({ state: "visible" });
-  assert.match(await sign.textContent(), /Toymere/i);
-  assert.equal(await sign.getAttribute("aria-label"), "Visit Toymere");
+  assert.match(await sign.textContent(), /Townette/i);
+  assert.equal(await sign.getAttribute("aria-label"), "Visit Townette");
   const signBox = await sign.boundingBox();
   const stageBox = await page.locator(".island-stage").boundingBox();
-  assert.ok(signBox.x >= stageBox.x && signBox.x + signBox.width <= stageBox.x + stageBox.width, "Toymere label stays within map width");
-  assert.ok(signBox.y >= stageBox.y && signBox.y + signBox.height <= stageBox.y + stageBox.height, "Toymere label stays within map height");
+  assert.ok(signBox.x >= stageBox.x && signBox.x + signBox.width <= stageBox.x + stageBox.width, "Townette label stays within map width");
+  assert.ok(signBox.y >= stageBox.y && signBox.y + signBox.height <= stageBox.y + stageBox.height, "Townette label stays within map height");
   report.mapLabel = { box: signBox, world: await sign.getAttribute("data-world") };
   await screenshot(page, "desktop-map");
   await sign.focus();
-  assert.equal(await sign.locator(".sign-description").isVisible(), true, "Keyboard focus reveals Toymere description");
+  assert.equal(await sign.locator(".sign-description").isVisible(), true, "Keyboard focus reveals Townette description");
   await page.keyboard.press("Enter");
   report.destination = await inspectDialog(page);
-  assert.equal(new URL(page.url()).hash, "#project-toymere");
+  assert.equal(new URL(page.url()).hash, "#project-townette");
   await screenshot(page, "desktop-dialog");
   await page.keyboard.press("Escape");
   await page.locator("#project-dialog").waitFor({ state: "hidden" });
@@ -97,14 +97,19 @@ try {
   await inspectDialog(page);
   report.checks.push("Desktop map label, focus description, keyboard/click activation, native dialog and focus restoration");
 
+  await page.goto(`${origin}/#project-townette`);
+  await inspectDialog(page);
+  report.checks.push("Direct #project-townette bookmark opens correct card");
+
   await page.goto(`${origin}/#project-toymere`);
   await inspectDialog(page);
-  report.checks.push("Direct #project-toymere bookmark opens correct card");
+  assert.equal(new URL(page.url()).hash, "#project-townette");
+  report.checks.push("Previous project bookmark opens the renamed card and canonical hash");
 
   const mobile = await browser.newPage({ viewport: { width: 320, height: 740 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
   await configure(mobile);
   await mobile.goto(origin);
-  const row = mobile.locator(".board-row").filter({ has: mobile.locator('[data-project="toymere"]') });
+  const row = mobile.locator(".board-row").filter({ has: mobile.locator('[data-project="townette"]') });
   await row.waitFor();
   assert.equal(await row.count(), 1);
   const direct = row.getByRole("link", { name: "Walk around Menlo", exact: true });
@@ -113,7 +118,7 @@ try {
   assert.equal(await row.isVisible(), true);
   assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "320px directory has no horizontal document overflow");
   await screenshot(mobile, "mobile-directory");
-  await row.locator('[data-project="toymere"]').click();
+  await row.locator('[data-project="townette"]').click();
   await inspectDialog(mobile);
   assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "320px dialog has no horizontal document overflow");
   await screenshot(mobile, "mobile-dialog");
@@ -125,9 +130,9 @@ try {
     if (!/Failed to fetch dynamically imported module/.test(error.message)) errors.push(error.message);
   });
   await fallback.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
-  await fallback.goto(`${origin}/#project-toymere`);
+  await fallback.goto(`${origin}/#project-townette`);
   await inspectDialog(fallback);
-  assert.equal(await fallback.locator('.project-select[data-project="toymere"]').count(), 1);
+  assert.equal(await fallback.locator('.project-select[data-project="townette"]').count(), 1);
   report.checks.push("Directory and direct card remain available with 3D dependency unavailable");
   assert.deepEqual(errors, []);
   report.errors = errors;

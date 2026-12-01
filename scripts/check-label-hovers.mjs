@@ -70,7 +70,7 @@ try {
       await preview.locator("a").first().hover();
       assert.equal(await preview.isVisible(), true, `${id}: dropdown disappears when entering links`);
     }
-    if (["sign-two-dozen", "sign-homepage", "sign-dwim", "sign-bookshelf", "sign-toymere"].includes(id)) await page.screenshot({ path: `${output}/${id}.png` });
+    if (["sign-two-dozen", "sign-homepage", "sign-dwim", "sign-bookshelf", "sign-townette"].includes(id)) await page.screenshot({ path: `${output}/${id}.png` });
     await page.mouse.move(10, 10);
     const trigger = await sign.getAttribute("type") === "button" ? sign : sign.locator(".sign-trigger");
     await trigger.focus();
