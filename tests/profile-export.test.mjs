@@ -7,9 +7,9 @@ import { profileContent } from "../profile/catalogue.js";
 import { profileReadme, profilePreview, validateConfig, validateSvg } from "../profile/package.mjs";
 import { svgFor } from "../profile/output.mjs";
 
-test("profile selects overview and four highlights with About Me last", () => {
+test("profile includes Pegasaurus and Certainted before About Me", () => {
   const content = profileContent();
-  assert.deepEqual(content.views.map(view => view.id), ["overview", "two-dozen", "secretseal", "trapdoor", "homepage"]);
+  assert.deepEqual(content.views.map(view => view.id), ["overview", "two-dozen", "secretseal", "trapdoor", "pegasaurus", "certainted", "homepage"]);
   assert.equal(content.introduction.description, entries.homepage.lede);
   for (const view of content.views.slice(1)) {
     assert.equal(view.site, entries[view.id].site);
@@ -44,13 +44,13 @@ test("invalid, duplicate and unpublished highlights fail before rendering", () =
 test("README has full-width linked maps without separate Expand links", () => {
   const content = profileContent();
   const readme = profileReadme(profileConfig, content);
-  assert.equal((readme.match(/<details /g) || []).length, 5);
+  assert.equal((readme.match(/<details name="island-profile-view"/g) || []).length, content.views.length);
   assert.equal((readme.match(/ open>/g) || []).length, 1);
   assert.equal(readme.replace(/<!--[^]*?-->|<details\b[^]*?<\/details>/g, "").trim(), "");
-  assert.equal((readme.match(/<p align="left"><a /g) || []).length, 5);
+  assert.equal((readme.match(/<p align="left"><a /g) || []).length, content.views.length);
   assert.doesNotMatch(readme, /align="right"/);
   assert.match(readme, /src="\.\/island-homepage.svg"/);
-  assert.equal((readme.match(/width="100%"/g) || []).length, 5);
+  assert.equal((readme.match(/width="100%"/g) || []).length, content.views.length);
   assert.doesNotMatch(readme, /Expand/);
   for (const view of content.views) {
     const section = readme.split(`<summary>${view.title}</summary>`)[1].split("</details>")[0];

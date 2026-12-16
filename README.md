@@ -44,7 +44,7 @@ RSS feed. The checked-in snapshot is retained if the feed is unavailable.
 
 ## Profile exporter
 
-Run `npm run build:profile` to generate the overview and four configured highlight
+Run `npm run build:profile` to generate the overview and configured highlight
 views, their descriptions, links, README and preview in `build/profile/`.
 Run `npm run verify:profile` to check source freshness and output integrity.
 See [setup, output contract and limitations](docs/profile-exporter.md).

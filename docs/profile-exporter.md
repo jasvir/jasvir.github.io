@@ -74,7 +74,8 @@ contains generated copies. There is no second project catalogue to maintain.
 - `profile/card.js`, `labels.js`, `journey.js`, `output.mjs`: shared presentation,
   not a second scene. The prototype re-exports these modules.
 
-The requested order is overview, Two Dozen, SecretSeal, Trapdoor VMs, About Me.
+The order is overview, Two Dozen, SecretSeal, Trapdoor VMs, Pegasaurus,
+Certainted, About Me.
 Changing text or links in the content catalogue updates the SVG card, generated
 README and machine-readable content on the next build. Missing, duplicate or
 unpublished selections fail rather than silently disappearing.
@@ -85,7 +86,8 @@ unpublished selections fail rather than silently disappearing.
 
 - `island.svg`: labelled rotating overview.
 - `island-two-dozen.svg`, `island-secretseal.svg`, `island-trapdoor.svg`,
-  `island-homepage.svg`: looping approaches, returns and vector cards.
+  `island-pegasaurus.svg`, `island-certainted.svg`, `island-homepage.svg`:
+  looping approaches, returns and vector cards.
 - `README.md`: full-width relative image references and native details sections.
   Each body contains only its map, wrapped in a link to the corresponding
   full-site destination (including About Me). All visible content stays inside

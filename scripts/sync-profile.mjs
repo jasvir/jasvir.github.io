@@ -9,9 +9,10 @@ import { assetName } from "../profile/output.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
-function profileFiles(manifest) {
+function profileFiles(manifest, highlights = profileConfig.highlights) {
   if (manifest.exporter !== profileOwner) throw new Error("This directory does not contain an island profile export.");
-  const ids = ["overview", ...profileConfig.highlights];
+  if (!Array.isArray(highlights) || highlights.some(id => !/^[a-z0-9][a-z0-9-]*$/.test(id))) throw new Error("Invalid profile highlight IDs.");
+  const ids = ["overview", ...highlights];
   if (JSON.stringify(manifest.views?.map(view => view.id)) !== JSON.stringify(ids)) throw new Error("The profile views do not match the island configuration.");
   if (manifest.views.some(view => view.file !== assetName(view))) throw new Error("Unexpected asset path in the profile views.");
   const expected = [...ids.map(id => assetName({ id })), "README.md", "preview.html", "content.json"].sort();
@@ -62,7 +63,8 @@ export async function checkProfile(websiteRoot, profileDir) {
 export async function syncProfile(websiteRoot, profileDir) {
   // Check the selected consumer before rendering or replacing its generated files.
   const manifest = JSON.parse(await readFile(resolve(profileDir, "assets/profile/manifest.json"), "utf8"));
-  profileFiles(manifest);
+  // The installed package can predate a change to the highlight list.
+  profileFiles(manifest, manifest.config?.highlights);
   await readFile(resolve(profileDir, "scripts/import-profile.mjs"));
   const tests = (await readdir(resolve(profileDir, "tests"))).filter(file => file.endsWith(".test.mjs")).sort();
   if (!tests.length) throw new Error("The profile checkout has no verification tests.");

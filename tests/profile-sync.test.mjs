@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { checkProfile } from "../scripts/sync-profile.mjs";
+import { profileConfig } from "../profile/config.js";
 import { hash, profileOwner, profileSources } from "../profile/provenance.mjs";
 
 async function fixture(t) {
@@ -18,7 +19,7 @@ async function fixture(t) {
   for (const file of ["dist/content.js", "dist/catalogue.js", "dist/island-layout.js", "dist/coastlines.js", "package-lock.json", "scripts/export-profile.mjs", "dist/scene/model.js", "profile/card.js"]) {
     await put(join(website, file), `Fixture source: ${file}\n`);
   }
-  const views = ["overview", "two-dozen", "secretseal", "trapdoor", "homepage"].map(id => ({ id, file: `island${id === "overview" ? "" : `-${id}`}.svg` }));
+  const views = ["overview", ...profileConfig.highlights].map(id => ({ id, file: `island${id === "overview" ? "" : `-${id}`}.svg` }));
   const files = Object.fromEntries(views.map(view => [view.file, `<svg>${view.id}</svg>\n`]));
   files["README.md"] = '<details><summary>Island</summary><img src="./island.svg"></details>\n';
   files["preview.html"] = "<main>Profile preview</main>\n";
