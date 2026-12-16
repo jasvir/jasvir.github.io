@@ -47,6 +47,43 @@ test("DWIM has its own stop near SecretSeal with README-based descriptions and b
   assert.ok(Math.hypot(a[0] - b[0], a[2] - b[2]) < 2);
 });
 
+test("Certainted is on the main island near DWIM with accurate observation limits and both links", () => {
+  const entry = createCatalogue(entries, islandLayout.sites).byId.get("certainted");
+  assert.equal(entry.kind, "project");
+  assert.equal(entry.site, "certainted");
+  assert.ok(entry.hoverDescription && entry.summary && entry.lede);
+  assert.match(entry.work, /does not block connections/);
+  assert.match(entry.work, /sharing is off by default/);
+  assert.deepEqual(entry.links.map(link => link.url), ["https://github.com/jasvir/certainted/", "https://certainted.com/"]);
+  const [x, y, z] = islandLayout.sites.certainted.position;
+  const dwim = islandLayout.sites.dwim.position;
+  assert.equal(y, 1);
+  assert.ok(Math.hypot(x - dwim[0], z - dwim[2]) < 2);
+  assert.ok(contains(coastlines.viti, x, z), "Certainted belongs on the main island");
+});
+
+function contains(outline, x, z) {
+  let inside = false;
+  for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) {
+    const [ax, az] = outline[i], [bx, bz] = outline[j];
+    if ((az > z) !== (bz > z) && x < (bx - ax) * (z - az) / (bz - az) + ax) inside = !inside;
+  }
+  return inside;
+}
+
+test("Pegasaurus sits on the west side of the main island and links to the parser and its story", () => {
+  const entry = createCatalogue(entries, islandLayout.sites).byId.get("pegasaurus");
+  const [x, , z] = islandLayout.sites[entry.site].position;
+  assert.ok(x < 0 && contains(coastlines.viti, x, z));
+  assert.ok(entry.hoverDescription && entry.summary && entry.lede);
+  assert.deepEqual(entry.links.map(link => link.url), [
+    "https://github.com/jasvir/pegasaurus",
+    "https://jasvir.github.io/pegasaurus/index.html",
+    "https://www.recursiverhymes.com/p/a-100-line-peg-interpreter",
+    "https://jasvir.github.io/pegasaurus/playground.html",
+  ]);
+});
+
 test("Bookshelf has README-based descriptions and a miniature library on a separate islet", () => {
   const entry = createCatalogue(entries, islandLayout.sites).byId.get("bookshelf");
   assert.equal(entry.kind, "project");
@@ -60,14 +97,6 @@ test("Bookshelf has README-based descriptions and a miniature library on a separ
   assert.equal(site.model, "library");
   assert.ok(site.scale > 0 && site.scale < 1);
   assert.equal(site.position[1], -0.36, "sit on the islet surface");
-  const contains = (outline, x, z) => {
-    let inside = false;
-    for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) {
-      const [ax, az] = outline[i], [bx, bz] = outline[j];
-      if ((az > z) !== (bz > z) && x < (bx - ax) * (z - az) / (bz - az) + ax) inside = !inside;
-    }
-    return inside;
-  };
   const [x, , z] = site.position;
   assert.ok(coastlines.islets.some(outline => contains(outline, x, z)));
   for (const outline of [coastlines.viti, coastlines.vanua, coastlines.taveuni]) assert.equal(contains(outline, x, z), false);

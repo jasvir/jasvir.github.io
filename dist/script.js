@@ -136,8 +136,12 @@ function updateLabels() {
     candidates.sort((a,b)=>a.cost-b.cost);
     const {x,y}=candidates[0]||{x:anchorX,y:anchorY};
     if(labelWidth>0) placed.push({left:x-labelWidth/2,right:x+labelWidth/2,top:y-labelHeight,bottom:y});
+    // Collision slots use compact labels, but hover/focus cards can be wider.
+    // Keep the expanded card inside the stage without moving its neighbours.
+    const visibleWidth = element.matches(":hover, :focus-within") ? element.offsetWidth * scale : labelWidth;
+    const displayX = THREE.MathUtils.clamp(x, visibleWidth / 2 + 5, width - visibleWidth / 2 - 5);
     const rotation = element.classList.contains("construction-label") ? " rotate(-2deg)" : "";
-    element.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -100%) scale(${scale})${rotation}`;
+    element.style.transform = `translate3d(${displayX}px, ${y}px, 0) translate(-50%, -100%) scale(${scale})${rotation}`;
   });
 }
 

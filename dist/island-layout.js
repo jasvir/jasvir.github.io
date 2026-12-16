@@ -15,6 +15,14 @@ export const islandLayout = {
       name: "Improvised API desk", model: "sign", icon: "✧",
       position: [-4.8, 1, 1.4], label: [-4.8, 2.4, 1.4],
     },
+    certainted: {
+      name: "Certificate lookout", model: "sign", icon: "◇",
+      position: [-5.4, 1, 2.7], label: [-5.4, 2.4, 2.7],
+    },
+    pegasaurus: {
+      name: "Grammar desk", model: "sign", icon: "λ",
+      position: [-5.1, 1, -1.2], label: [-5.1, 2.8, -1.2],
+    },
     bookshelf: {
       // A miniature reading room on the existing islet between the main islands.
       name: "The Unfinished Library", model: "library", scale: 0.28,
