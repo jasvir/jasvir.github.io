@@ -34,6 +34,18 @@ try {
     await page.goto(puzzle);
     await find(".tile.active input").waitFor();
     assert.equal(await find("#one").count(), 0);
+    // A wrong number is still a supported expression. Keep actual solutions out of the test.
+    for (const [input, message] of [
+      ["eval(9)", /doesn.t evaluate/],
+      ["eval(x)", /Unsupported/],
+      ["eval();", /Unsupported/],
+      ["fake(9)", /Unsupported/],
+    ]) {
+      await find(".tile.active input").focus();
+      await page.keyboard.type(input);
+      assert.match(await find("#status").textContent(), message);
+      await press("#clear");
+    }
     // Cross the preprinted row using deliberately invalid input. No answer key.
     const green = "rgb(195, 243, 208)";
     const red = "rgb(255, 193, 186)";
