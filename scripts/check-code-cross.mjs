@@ -33,6 +33,39 @@ try {
     const saved = () => page.evaluate(() => localStorage.getItem("rrr.code-cross.1913.v1"));
     await page.goto(puzzle);
     await find(".tile.active input").waitFor();
+    assert.equal(await find("#one").count(), 0);
+    // Cross the preprinted row using deliberately invalid input. No answer key.
+    const green = "rgb(195, 243, 208)";
+    const red = "rgb(255, 193, 186)";
+    const printed = find("#grid .given");
+    assert.deepEqual(await printed.evaluateAll(els => els.map(el => getComputedStyle(el).backgroundColor)),
+      Array(3).fill(green));
+    if (touch) await press("#showList");
+    await press("#D button:first-child");
+    await page.keyboard.type("??");
+    assert.equal(await find("#grid [data-down]").count(), 0);
+    await page.keyboard.type("?");
+    const bad = find("#grid [data-down=bad]");
+    assert.equal(await bad.count(), 4);
+    const badge = button => button.evaluate(el => getComputedStyle(el, "::after").content);
+    assert.equal(await badge(find("#A button").nth(1)), '"✓"');
+    assert.equal(await badge(find("#D button").first()), '"!"');
+    assert.equal(await bad.first().evaluate(el => getComputedStyle(el).backgroundColor), red);
+    const crossing = find("#grid [data-across=ok][data-down=bad]");
+    const split = await crossing.evaluate(el => getComputedStyle(el).backgroundImage);
+    assert.ok(split.includes(green) && split.includes(red));
+    await press("#undo");
+    assert.equal(await bad.count(), 0);
+    assert.equal(await badge(find("#D button").first()), "none");
+    assert.equal(await printed.nth(1).evaluate(el => getComputedStyle(el).backgroundImage), "none");
+    await press("#redo");
+    assert.equal(await bad.count(), 4);
+    await page.reload();
+    await crossing.waitFor();
+    await press("#reset");
+    await press("#confirm");
+    assert.equal(await bad.count(), 0);
+    assert.equal(await find("#grid [data-across=ok]").count(), 3);
     assert.equal(await find("#shareProgress").isVisible(), false);
     if (touch) {
       await press("#showKeys");
