@@ -49,6 +49,7 @@ Choose an existing building using its stable `site` key:
 | `library` | SecretSeal’s reading room |
 | `dwim` | DWIM sign beside the reading room |
 | `bookshelf` | Miniature library on its own islet |
+| `codeCross` | Hollow diamond crossword and pencil on Taveuni |
 | `research` | Trapdoor VM research annex |
 | `factory` | Caja’s factory |
 | `plush` | Plush at the railway station |

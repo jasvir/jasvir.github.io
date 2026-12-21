@@ -28,6 +28,10 @@ export const islandLayout = {
       name: "The Unfinished Library", model: "library", scale: 0.28,
       position: [13.65, -0.36, -4.95], label: [13.65, 1.05, -4.95],
     },
+    codeCross: {
+      name: "Taveuni", model: "crossword", icon: "▦",
+      position: [19.5, 1, -9.2], label: [19.5, 4.25, -9.2], rotation: -0.31,
+    },
     research: {
       name: "Research annex", model: "observatory",
       position: [-1.4, 1, 0.8], label: [-1.4, 3.55, 0.8],

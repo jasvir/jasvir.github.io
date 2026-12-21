@@ -185,7 +185,49 @@ export function createModels(materials) {
     return setShadows(town);
   }
 
+  function createCrossword() {
+    const stand = new THREE.Group();
+    // The post rises through the hill on Taveuni. Tilt the board towards the map camera.
+    addCylinder(stand, 0.09, 0.13, 1.45, [0, 0.725, 0.32], materials.wood, 8);
+    const board = new THREE.Group();
+    board.position.y = 2.05;
+    board.rotation.x = -0.47;
+    stand.add(board);
+
+    // Two instanced meshes give all 72 squares raised faces and a dark grid.
+    const pitch = 0.16;
+    const frame = new THREE.InstancedMesh(new THREE.BoxGeometry(pitch, pitch, 0.13), materials.dark, 72);
+    const tiles = new THREE.InstancedMesh(new THREE.BoxGeometry(0.136, 0.136, 0.025), materials.paper, 72);
+    const matrix = new THREE.Matrix4();
+    let index = 0;
+    for (let y = -6; y <= 6; y++) {
+      for (let x = -6; x <= 6; x++) {
+        const distance = Math.abs(x) + Math.abs(y);
+        if (distance < 3 || distance > 6) continue;
+        frame.setMatrixAt(index, matrix.makeTranslation(x * pitch, y * pitch, 0));
+        tiles.setMatrixAt(index, matrix.makeTranslation(x * pitch, y * pitch, 0.077));
+        // Highlight Three Across as it appears on a fresh board.
+        const face = y === 3 ? (x === -3 ? materials.magenta : materials.lavender) : materials.paper;
+        tiles.setColorAt(index, face.color);
+        index++;
+      }
+    }
+    board.add(frame, tiles);
+
+    const pencil = new THREE.Group();
+    pencil.position.set(0.72, -0.72, 0.1);
+    pencil.rotation.z = -Math.PI / 4;
+    addCylinder(pencil, 0.085, 0.085, 1.22, [0, 0, 0], materials.gold, 6);
+    addCylinder(pencil, 0.09, 0.09, 0.1, [0, 0.66, 0], materials.concrete, 12);
+    addCylinder(pencil, 0.08, 0.08, 0.14, [0, 0.78, 0], materials.magenta, 12);
+    addCylinder(pencil, 0.085, 0.025, 0.16, [0, -0.69, 0], materials.cream, 6);
+    addCylinder(pencil, 0.025, 0, 0.06, [0, -0.8, 0], materials.dark, 6);
+    board.add(pencil);
+    return setShadows(stand);
+  }
+
   const buildingFactories = {
+    crossword: createCrossword,
     library: createLibrary,
     observatory: createObservatory,
     factory: createFactory,

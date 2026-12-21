@@ -41,7 +41,7 @@ try {
   await page.locator("#scene-loader").waitFor({ state: "hidden" });
   await page.locator("#motion-toggle").click();
   const signs = page.locator(".building-sign");
-  assert.equal(await signs.count(), 13);
+  assert.equal(await signs.count(), 14);
   await page.screenshot({ path: `${output}/map.png` });
   for (let i = 0; i < await signs.count(); i++) {
     await page.mouse.move(10, 10);
@@ -85,6 +85,17 @@ try {
     assert.equal(await description.isVisible(), true, `${id}: keyboard description missing`);
     if (await preview.count()) assert.equal(await preview.isVisible(), true, `${id}: keyboard post list missing`);
   }
+  await page.locator("#sign-code-cross").click();
+  await page.locator("#project-dialog[open]").waitFor();
+  assert.equal(new URL(page.url()).hash, "#project-code-cross");
+  assert.equal(await page.locator("#dialog-title").textContent(), "Off-by-one Code-Cross Puzzle");
+  assert.deepEqual(await page.locator(".dialog-actions a").evaluateAll(links => links.map(link => link.href)), [
+    "https://jasvir.github.io/code-cross/",
+    "https://jasvir.github.io/code-cross/print.pdf",
+  ]);
+  await page.screenshot({ path: `${output}/code-cross-dialog.png` });
+  await page.keyboard.press("Escape");
+  await page.locator("#project-dialog").waitFor({ state: "hidden" });
   await page.locator("#sign-pegasaurus").click();
   await page.locator("#project-dialog[open]").waitFor();
   assert.equal(await page.locator("#dialog-title").textContent(), "Pegasaurus");
@@ -114,8 +125,24 @@ try {
   await page.goto(`${origin}/#project-certainted`);
   await page.locator("#project-dialog[open]").waitFor();
   assert.equal(await page.locator("#dialog-title").textContent(), "Certainted");
+  const socialProfiles = () => page.locator(".social-badges a").evaluateAll(links =>
+    links.map(link => [link.getAttribute("aria-label"), link.href, link.target, link.rel]));
+  const profiles = await socialProfiles();
+  assert.equal(profiles.length, 4);
+  await page.goto(`${origin}/code-cross/index.html`);
+  await page.locator(".tile.active input").waitFor();
+  assert.deepEqual(await socialProfiles(), profiles);
+  for (const [width, height] of [[1280, 900], [390, 844], [320, 568]]) {
+    await page.setViewportSize({ width, height });
+    const mast = await page.locator(".mast").boundingBox();
+    const badges = await page.locator(".social-badges").boundingBox();
+    const help = await page.locator("#how").boundingBox();
+    assert.ok(help.x + help.width <= badges.x, "profiles must leave room for help");
+    assert.ok(Math.abs(mast.x + mast.width - badges.x - badges.width) < 6, "profiles align right");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
   assert.deepEqual(errors, []);
-  console.log("Passed: all 13 label hover/focus previews, aligned post dropdowns, project popups and links.");
+  console.log("Passed: all 14 label previews, post dropdowns, project links and Code-Cross profiles.");
 } finally {
   await browser?.close();
   await new Promise(ok => server.close(ok));

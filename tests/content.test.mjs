@@ -84,6 +84,18 @@ test("Pegasaurus sits on the west side of the main island and links to the parse
   ]);
 });
 
+test("Code-Cross has Taveuni to itself and opens only the blank puzzle and printable grid", () => {
+  const entry = createCatalogue(entries, islandLayout.sites).byId.get("code-cross");
+  const site = islandLayout.sites[entry.site];
+  assert.equal(site.model, "crossword");
+  assert.deepEqual(Object.values(islandLayout.sites).filter(({ position: [x, , z] }) =>
+    contains(coastlines.taveuni, x, z)), [site]);
+  assert.deepEqual(entry.links.map(link => link.url), [
+    "https://jasvir.github.io/code-cross/",
+    "https://jasvir.github.io/code-cross/print.pdf",
+  ]);
+});
+
 test("Bookshelf has README-based descriptions and a miniature library on a separate islet", () => {
   const entry = createCatalogue(entries, islandLayout.sites).byId.get("bookshelf");
   assert.equal(entry.kind, "project");
@@ -174,7 +186,7 @@ test("the saved railway is a closed, connected route", () => {
     assert.deepEqual(segment.at(-1), segments[(index + 1) % segments.length][0]);
   });
   for (const site of Object.values(islandLayout.sites)) {
-    assert.ok(["library", "observatory", "factory", "cottages", "station", "sign"].includes(site.model));
+    assert.ok(["library", "observatory", "factory", "cottages", "station", "crossword", "sign"].includes(site.model));
     for (const point of [site.position, site.label]) {
       assert.equal(point.length, 3);
       assert.ok(point.every(Number.isFinite));
